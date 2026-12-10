@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Taneční tahák</title>
+<meta name="claude:search" content="Mobilní pomůcka pro tanečníky: podle poslechu hudby, počtu dob (3 nebo 4) a rychlosti navrhne vhodný společenský tanec. Obsahuje přehled standardních, latinských a lidových tanců s držením, našlapováním, výchozí nohou a specifiky, a možnost tance přidávat či odebírat.">
+<meta name="application-name" content="Taneční tahák">
+<meta name="apple-mobile-web-app-title" content="Taneční tahák">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b45309">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#211e14;--mu:#6f695b;--ac:#b45309;--act:#b45309;--onac:#fff;--ac2:#fdecd3;--bd:#e9e2d4;--sh:0 4px 18px rgba(90,50,10,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15130c;--card:#201d12;--tx:#f4f0e0;--mu:#b0aa92;--ac:#fbbf24;--act:#fbbf24;--onac:#2a1c02;--ac2:#3d2e10;--bd:#38331f;--sh:none}}
+:root[data-theme=dark]{--bg:#15130c;--card:#201d12;--tx:#f4f0e0;--mu:#b0aa92;--ac:#fbbf24;--act:#fbbf24;--onac:#2a1c02;--ac2:#3d2e10;--bd:#38331f;--sh:none}
+*{box-sizing:border-box}html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding-bottom:140px}
+main{max-width:560px;margin:0 auto;padding:20px 16px}
+h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:8px 0 20px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:24px 0 10px;color:var(--mu);font-weight:600}
+button{font:inherit;font-weight:600;color:var(--tx);background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:14px;width:100%;cursor:pointer;box-shadow:var(--sh)}
+button.on,button.big{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+button.big{padding:20px;font-size:19px;letter-spacing:.01em;margin-top:6px}
+button.sm{padding:11px;font-size:15px;margin-top:14px;box-shadow:none;background:none;color:var(--act);border-color:var(--act)}
+.chips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.btns button.sm{margin-top:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:20px 18px;margin:12px 0;box-shadow:var(--sh)}
+.name{font-size:23px;font-weight:700;letter-spacing:-.01em}
+.pct{color:var(--act);font-weight:600;font-size:14px;margin-top:2px}
+.dc{text-align:left}
+.tags{display:flex;justify-content:flex-start;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.tag{background:var(--ac2);color:var(--act);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600}
+dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:baseline}
+dt{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+dd{margin:0;font-weight:500}dd b{font-weight:700}
+.bpm{font-size:64px;font-weight:700;color:var(--act);line-height:1.1;margin:14px 0 0}
+.mu{color:var(--mu);font-size:14px;margin:2px 0 12px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1.5px solid var(--bd);border-radius:12px;padding:13px;width:100%;text-align:center;text-align-last:center}
+label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--mu);margin:16px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dim{opacity:.55}
+h1,h2,.name,nav button,.modebar button{font-family:Outfit,system-ui,sans-serif}
+nav button,.modebar button{font-weight:700;letter-spacing:-.005em}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;width:auto;min-width:0;border:0;border-radius:0;background:none;box-shadow:none;height:48px;padding:0 4px;font-size:15px;color:var(--mu)}
+nav button.on{background:none;color:var(--act);box-shadow:inset 0 -3px 0 var(--ac)}
+.modebar{position:fixed;left:0;right:0;bottom:calc(49px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;padding:8px 16px;max-width:560px;margin:0 auto;background:var(--bg)}
+.modebar button{flex:1;width:auto;padding:12px 6px;font-size:15px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav>
+<button data-t="m">Editace</button>
+<button data-t="d">Tance</button>
+<button data-t="s" class="on">Vyhledat</button>
+</nav>
+<script>
+const PRO={"Tango":{m:4,pf:{off:.45,sw:.2}},"Foxtrot":{m:4,pf:{off:.45,sw:.45}},"Quickstep":{m:4,pf:{off:.5,sw:.6}},"Rumba":{m:4,pf:{off:.6,sw:.15}},"Cha-cha":{m:4,pf:{off:.55,sw:.15}},"Samba":{m:2,pf:{off:.65,sw:.15}},"Jive":{m:4,pf:{off:.6,sw:.75}},"Paso doble":{m:2,pf:{off:.35,sw:.1}},"Polka":{m:2,pf:{off:.7,sw:.1}},"Blues":{m:4,pf:{off:.5,sw:.7}},"Salsa":{m:4,pf:{off:.7,sw:.1}}};
+const BASE=[
+{n:"Waltz",b:3,s:"pomalá",k:"standardní",bpm:[84,96],h:"Standardní uzavřené",p:"Pata–špička–špička",f:"Pravá",x:"Plynulé vlnění: zvedání a klesání, kyvadlové pohyby"},
+{n:"Vídeňský valčík",b:3,s:"rychlá",k:"standardní",bpm:[165,185],h:"Standardní uzavřené",p:"Pata vpřed, pak špičky",f:"Pravá",x:"Rychlé neustálé otáčky, minimum vzestupu"},
+{n:"Tango",b:4,s:"střední",k:"standardní",bpm:[118,132],h:"Kompaktní standardní, těsnější",p:"Pata vpřed (bez vzestupu)",f:"Levá",x:"Staccato, ostré akcenty, mírně pokrčená kolena, ostré pohyby hlavy"},
+{n:"Foxtrot",b:4,s:"střední",k:"standardní",bpm:[108,124],h:"Standardní uzavřené",p:"Pata vpřed, špičky při vzestupu",f:"Pravá",x:"Plynulé klouzání, kroky pomalé (2 doby) a rychlé (1 doba)"},
+{n:"Quickstep",b:4,s:"rychlá",k:"standardní",bpm:[190,212],h:"Standardní uzavřené",p:"Pata–špička, lehce na špičkách",f:"Pravá",x:"Lehké poskoky, chassé, rychlé běžecké kroky"},
+{n:"Rumba",b:4,s:"pomalá",k:"latina",bpm:[96,108],h:"Latinské uzavřené (volnější)",p:"Špička–plocha (kubánský krok)",f:"Levá (na 2. dobu)",x:"Kubánské pohyby boků, střídavě natažená kolena, smyslné tempo"},
+{n:"Cha-cha",b:4,s:"střední",k:"latina",bpm:[116,130],h:"Latinské uzavřené",p:"Špička–plocha",f:"Levá (na 2. dobu)",x:"Tři rychlé kroky (cha-cha-cha), kubánský pohyb boků, pokrčená kolena"},
+{n:"Samba",b:4,s:"střední",k:"latina",bpm:[96,112],h:"Latinské uzavřené",p:"Špičky, plochá noha",f:"Pravá",x:"Pružení v kolenou (bounce), houpavé pohyby, takt 2/4"},
+{n:"Jive",b:4,s:"rychlá",k:"latina",bpm:[168,184],h:"Latinské uzavřené, často otevřené",p:"Špičky",f:"Levá",x:"Poskoky, pružná kolena, kopy, švihové pohyby"},
+{n:"Paso doble",b:4,s:"rychlá",k:"latina",bpm:[112,124],h:"Kompaktní, napjatý postoj",p:"Plocha, pata vpřed",f:"Pravá",x:"Pochodový charakter, hrdý postoj, vzdušný „býčí zápas“, takt 2/4"},
+{n:"Polka",b:4,s:"rychlá",k:"lidový",bpm:[112,132],h:"Uzavřené lidové",p:"Špičky",f:"Levá",x:"Poskoky (hop), živé a lehké kroky, takt 2/4"},
+{n:"Sousedská",b:3,s:"střední",k:"lidový",bpm:[100,132],h:"Uzavřené lidové",p:"Špičky",f:"Levá",x:"Střídavé kroky vpřed a stranou, mírné pružení, klidný lidový charakter"},
+{n:"Mazurka",b:3,s:"rychlá",k:"lidový",bpm:[132,160],h:"Uzavřené lidové",p:"Špičky",f:"Levá",x:"Akcenty na 2. či 3. dobu, podupy, cvalové kroky, poskoky"},
+{n:"Blues",b:4,s:"pomalá",k:"standardní",bpm:[60,88],h:"Uzavřené, těsnější, uvolněné",p:"Plocha nohy, pata vpřed",f:"Pravá",x:"Velmi pomalý plynulý pohyb, uvolněná kolena a boky, houpavé kolébání"},
+{n:"Salsa",b:4,s:"rychlá",k:"latina",bpm:[160,200],h:"Latinské uzavřené, často volnější a otevřené",p:"Špičky (přední část chodidla)",f:"Levá (na 1. dobu)",x:"3 kroky na 4 doby (pauza na 4. a 8.), poklep boky, pokrčená kolena, rychlé točení"}
+].map((d,i)=>({...d,id:"b"+i,...(PRO[d.n]||{})}));
+const SP=["pomalá","střední","rychlá"],CAT=["standardní","latina","lidový"];
+let st={t:"s",mode:"mic",beats:null,speed:null,bpm:null,cat:null,listening:false,edit:null};
+const $=s=>document.querySelector(s);
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let custom=load("tn_custom",[]),removed=load("tn_removed",[]),hidden=load("tn_hidden",[]),over=load("tn_over",{});
+custom.forEach(c=>{if(!c.id)c.id="c"+Math.random().toString(36).slice(2,8)});
+const mig=x=>{if(x=="Viennese waltz")return "b1";const b=BASE.find(d=>d.n==x);if(b)return b.id;const c=custom.find(d=>d.n==x);return c?c.id:x};
+removed=removed.map(mig);hidden=hidden.map(mig);
+save("tn_custom",custom);save("tn_removed",removed);save("tn_hidden",hidden);
+const all=()=>BASE.filter(d=>!removed.includes(d.id)).map(d=>({...d,...(over[d.id]||{})})).concat(custom);
+const vis=()=>all().filter(d=>!hidden.includes(d.id));
+const mir=s=>String(s).replace(/Pravá|Levá/g,m=>m=="Pravá"?"Levá":"Pravá");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function card(d,pct,ctl){
+ const hd=hidden.includes(d.id),fw=d.fw||mir(d.f);
+ return `<div class="card dc${hd?' dim':''}"><div class="name">${esc(d.n)}</div>${pct!=null?`<div class="pct">shoda ${pct} %</div>`:""}
+ <div class="tags"><span class="tag">${d.b}/4</span><span class="tag">${esc(d.s)}</span><span class="tag">${esc(d.k)}</span></div>
+ <dl><dt>Držení</dt><dd>${esc(d.h)}</dd><dt>Našlapování</dt><dd>${esc(d.p)}</dd><dt>Výchozí noha</dt><dd><b>Muž: ${esc(d.f)}</b><br>Žena: ${esc(fw)}</dd><dt>Specifikum</dt><dd>${esc(d.x)}</dd></dl>
+ ${ctl?`<button class="sm" data-hide="${d.id}">${hd?"Zobrazit ve vyhledávání":"Skrýt z vyhledávání"}</button>`:""}</div>`;
+}
+function speedScore(a,b){const i=Math.abs(SP.indexOf(a)-SP.indexOf(b));return [100,55,15][i]}
+function bpmScore(d,bpm){
+ if(!d.bpm)return 40;
+ const [lo,hi]=d.bpm,c=(lo+hi)/2,hw=Math.max(4,(hi-lo)/2);let best=0;
+ [[bpm,1],[bpm*2,.6],[bpm/2,.6]].forEach(([v,w])=>{
+  const dist=v<lo?lo-v:v>hi?v-hi:0;
+  const base=dist>0?Math.max(0,80-dist*3.5):100-20*Math.abs(v-c)/hw;
+  best=Math.max(best,w*base);
+ });
+ return Math.round(best);
+}
+function micScore(d,an){
+ let p=bpmScore(d,an.bpm)/100;
+ if(an.m){
+  const am=an.m=="3/4"?3:an.m=="2/4"?2:4,dm=d.b==3?3:(d.m||4);
+  p*=dm==am?1:(am==3||dm==3)?.2:.82;
+ }
+ if(d.pf&&an.off!=null){
+  const e=(Math.abs(an.off-d.pf.off)+Math.abs(an.sw-d.pf.sw))/2;
+  p*=1-.3*Math.min(1,e*1.5);
+ }
+ return Math.round(p*100);
+}
+function results(){
+ let l=vis();
+ if(st.beats)l=l.filter(d=>d.b==st.beats);
+ let r;
+ if(st.mode=="manual"){
+  if(!st.beats&&!st.speed)return null;
+  r=l.map(d=>({d,p:st.speed?speedScore(d.s,st.speed):70}));
+ }else{
+  if(!st.an)return null;
+  r=l.map(d=>({d,p:micScore(d,st.an)}));
+ }
+ return r.sort((a,b)=>b.p-a.p);
+}
+function chips(arr,key,cur){
+ return arr.map(v=>`<button class="${cur===v?'on':''}" data-k="${key}" data-v="${v}">${v}${key=="beats"?"/4":""}</button>`).join("");
+}
+function render(){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==st.t));
+ const a=$("#app");
+ a.innerHTML=st.t=="s"?viewSearch():st.t=="d"?viewList():viewManage();
+}
+function viewSearch(){
+ let h=`<h1>Jaký je to tanec?</h1>`;
+ if(st.mode=="manual"){
+  h+=`<h2>Doby v taktu</h2><div class="chips">${chips([3,4],"beats",st.beats)}</div><h2>Rychlost</h2><div class="chips">${chips(SP,"speed",st.speed)}</div>`;
+ }else{
+  h+=`<button class="big" id="listen">${st.listening?"Zastavit":"Poslouchat"}</button>
+  <div class="bpm" id="bpm">${st.bpm?st.bpm:"–"}</div><div class="mu" id="msg">${st.listening?"Poslouchám… (asi 12 s)":(st.an&&st.an.m?`úderů za minutu · takt ${st.an.m}`:"úderů za minutu")}</div>
+  <button id="tap">Ťukat do rytmu</button><h2>Doby v taktu (nepovinné)</h2><div class="chips">${chips([3,4],"beats",st.beats)}</div>`;
+ }
+ const r=results();
+ h+=`<h2>Vhodné tance</h2><div id="res">`;
+ if(!r)h+=`<div class="mu">Vyberte parametry nebo spusťte poslech.</div>`;
+ else if(!r.length)h+=`<div class="mu">Žádný tanec nevyhovuje.</div>`;
+ else h+=r.map(x=>card(x.d,x.p)).join("");
+ return h+`</div><div class="modebar"><button class="${st.mode=='mic'?'on':''}" data-mode="mic">Poslechem</button><button class="${st.mode=='manual'?'on':''}" data-mode="manual">Dle dob a rychlosti</button></div>`;
+}
+function viewList(){
+ const l=all().filter(d=>!st.cat||d.k==st.cat).sort((a,b)=>CAT.indexOf(a.k)-CAT.indexOf(b.k));
+ return `<h1>Tance</h1><div class="chips" style="grid-auto-flow:row;grid-template-columns:1fr 1fr">${["vše",...CAT].map(c=>`<button class="${(st.cat||'vše')==c?'on':''}" data-cat="${c}">${c}</button>`).join("")}</div><div class="mu" style="margin-top:12px">Skryté tance se nezobrazují ve vyhledávání.</div>`+l.map(d=>card(d,null,true)).join("");
+}
+function viewManage(){
+ const e=st.edit?all().find(d=>d.id==st.edit):null,d=e||{};
+ const v=x=>esc(d[x]??""),opt=(arr,cur,def)=>arr.map(o=>`<option ${(e?cur==o:o==def)?"selected":""}>${o}</option>`).join("");
+ return `<h1>Editace</h1>
+ <div class="card"><div class="name">${e?"Upravit tanec":"Nový tanec"}</div>
+ <label>Název</label><input id="f_n" value="${v('n')}">
+ <label>Takt</label><select id="f_b">${opt([3,4],d.b,4)}</select>
+ <label>Rychlost</label><select id="f_s">${opt(SP,d.s,"střední")}</select>
+ <label>Kategorie</label><select id="f_k">${opt(CAT,d.k,"standardní")}</select>
+ <label>Držení</label><input id="f_h" value="${v('h')}">
+ <label>Našlapování (paty / špičky)</label><input id="f_p" value="${v('p')}">
+ <label>Výchozí noha muže</label><input id="f_f" value="${v('f')}">
+ <label>Výchozí noha ženy (nepovinné, jinak opačná)</label><input id="f_w" value="${v('fw')}">
+ <label>Specifikum</label><textarea id="f_x" rows="2">${v('x')}</textarea>
+ <label>Tempo v úderech za minutu (nepovinné)</label>
+ <div class="two"><input id="f_lo" type="number" inputmode="numeric" placeholder="od" value="${d.bpm?d.bpm[0]:""}"><input id="f_hi" type="number" inputmode="numeric" placeholder="do" value="${d.bpm?d.bpm[1]:""}"></div>
+ <button class="big" id="add" style="margin-top:20px">${e?"Uložit změny":"Přidat tanec"}</button>${e?'<button class="sm" id="cancel">Zrušit úpravu</button>':""}</div>
+ ${colorCard()}
+ <h2>Stávající tance</h2>`+all().map(x=>`<div class="card"><div class="name" style="font-size:19px">${esc(x.n)}</div><div class="mu" style="margin:2px 0 0">${x.b}/4 · ${esc(x.s)} · ${esc(x.k)}</div><div class="btns"><button class="sm" data-edit="${x.id}">Upravit</button><button class="sm" data-del="${x.id}">Odebrat</button></div></div>`).join("")+(removed.length?`<button class="sm" id="restore">Obnovit původní tance (${removed.length})</button>`:"");
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ const D=t.dataset;
+ if(D.t){st.t=D.t;render();scrollTo(0,0);return}
+ if(D.mode){stopListen();st.mode=D.mode;render();return}
+ if(D.k){const v=D.k=="beats"?+D.v:D.v;st[D.k]=st[D.k]===v?null:v;render();return}
+ if(D.cat){st.cat=D.cat=="vše"?null:D.cat;render();return}
+ if(D.hide){const n=D.hide,i=hidden.indexOf(n);if(i>=0)hidden.splice(i,1);else hidden.push(n);save("tn_hidden",hidden);render();return}
+ if(D.edit){st.edit=D.edit;render();scrollTo(0,0);return}
+ if(D.del){const id=D.del;
+  if(!confirm_(id))return;
+  if(id[0]=="b"){removed.push(id);save("tn_removed",removed)}
+  else{custom=custom.filter(c=>c.id!=id);save("tn_custom",custom)}
+  if(st.edit==id)st.edit=null;
+  render();return}
+ if(t.id=="restore"){removed=[];save("tn_removed",removed);render();return}
+ if(t.id=="cancel"){st.edit=null;render();return}
+ if(t.id=="resetcol"){col=[180,83,9];try{localStorage.removeItem("tn_color")}catch(e){}["--ac","--act","--onac","--ac2"].forEach(p=>document.documentElement.style.removeProperty(p));render();return}
+ if(t.id=="add"){saveDance();return}
+ if(t.id=="listen"){st.listening?stopListen():startListen();return}
+ if(t.id=="tap"){tap();return}
+});
+let pend=null;
+function confirm_(id){
+ const b=document.querySelector(`[data-del="${id}"]`);
+ if(pend==id){pend=null;return true}
+ pend=id;if(b)b.textContent="Opravdu?";
+ setTimeout(()=>{if(pend==id){pend=null;const c=document.querySelector(`[data-del="${id}"]`);if(c)c.textContent="Odebrat"}},2500);
+ return false;
+}
+function saveDance(){
+ const v=id=>$("#"+id).value.trim();
+ const n=v("f_n");if(!n){$("#f_n").focus();return}
+ const lo=+v("f_lo"),hi=+v("f_hi");
+ const d={n,b:+v("f_b"),s:v("f_s"),k:v("f_k"),h:v("f_h")||"–",p:v("f_p")||"–",f:v("f_f")||"–",x:v("f_x")||"–"};
+ if(v("f_w"))d.fw=v("f_w");
+ d.bpm=lo&&hi?[Math.min(lo,hi),Math.max(lo,hi)]:null;
+ const id=st.edit||"c"+Date.now().toString(36);
+ if(id[0]=="b"){over[id]=d;save("tn_over",over)}
+ else{d.id=id;const i=custom.findIndex(c=>c.id==id);if(i>=0)custom[i]=d;else custom.push(d);save("tn_custom",custom)}
+ st.edit=null;st.t="d";st.cat=null;render();scrollTo(0,0);
+}
+// ---- tempo + styl ----
+function setAn(an){
+ st.an=an;st.bpm=Math.round(an.bpm);
+ const e=$("#bpm");if(e)e.textContent=st.bpm;
+ const m=$("#msg");if(m)m.textContent=an.m?`úderů za minutu · takt ${an.m}`:"úderů za minutu";
+ const r=$("#res");if(r){const x=results();r.innerHTML=x?x.map(y=>card(y.d,y.p)).join(""):""}
+}
+let taps=[];
+function tap(){
+ const now=performance.now();
+ if(taps.length&&now-taps[taps.length-1]>2000)taps=[];
+ taps.push(now);if(taps.length>8)taps.shift();
+ if(taps.length>=3){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1);setAn({bpm:60000/iv})}
+}
+function analyze(L,fs){
+ const n=L.lo.length;if(n<150)return null;
+ if(L.mid.reduce((a,b)=>a+b,0)/n<-85)return{quiet:true};
+ const o=new Float32Array(n);
+ for(const k of ["lo","mid","hi"])for(let i=1;i<n;i++)o[i]+=Math.max(0,L[k][i]-L[k][i-1]);
+ const w=Math.round(fs/2),o2=new Float32Array(n);let s=0;
+ for(let i=0;i<n;i++){s+=o[i];if(i>=w)s-=o[i-w];o2[i]=Math.max(0,o[i]-s/Math.min(i+1,w))}
+ const ip=(x,t)=>{const i=Math.floor(t);if(i<0||i+1>=n)return 0;const f=t-i;return x[i]*(1-f)+x[i+1]*f};
+ const ac=l=>{const m=n-Math.ceil(l)-1;if(m<30)return 0;let s=0;for(let i=0;i<m;i++)s+=o2[i]*o2[i+Math.floor(l)]*(1-(l%1))+o2[i]*o2[i+Math.floor(l)+1]*(l%1);return s/m};
+ const a0=ac(0)||1e-9;
+ let best=0,bl=0;
+ for(let l=fs*60/220;l<=fs*60/55;l+=.25){
+  const bpm=fs*60/l,pri=Math.exp(-.5*Math.pow(Math.log2(bpm/120)/.8,2));
+  const sc=(ac(l)+ac(2*l)+ac(3*l)+ac(4*l))*pri;
+  if(sc>best){best=sc;bl=l}
+ }
+ if(!bl)return null;
+ {let b2=-1,c=bl;for(let l=bl-.4;l<=bl+.4;l+=.02){const v=ac(l)+ac(2*l)+ac(3*l)+ac(4*l);if(v>b2){b2=v;c=l}}bl=c}
+ const tri=u=>{const A=k=>ac(k*u)/a0,a2=A(2),a3=A(3),a4=A(4),a6=A(6),a8=A(8);return a3>a2&&(a3+a6)/2>(a2+a4+a8)/3*1.1};
+ const A=k=>ac(k*bl)/a0,a2=A(2),a4=A(4);
+ const triple=tri(bl)||(bl/2>=fs*60/220&&tri(bl/2));
+ const m=triple?"3/4":(a4/(a2||1e-9)>1.08?"4/4":"2/4");
+ let ph=0,pb=-1;
+ for(let p=0;p<bl;p+=.5){let t=0;for(let b=p;b<n-bl;b+=bl)t+=ip(o2,b);if(t>pb){pb=t;ph=p}}
+ const P=(...fr)=>Math.max(...fr.map(f=>{let t=0,c=0;for(let b=ph;b<n-bl-1;b+=bl){t+=ip(o2,b+f*bl);c++}return c?t/c:0}));
+ const on=P(-.04,0,.04),half=P(.46,.5,.54),trip=P(.62,.67,.71);
+ return{bpm:fs*60/bl,m,off:Math.min(1,half/(on||1e-9)),sw:trip/((trip+half)||1e-9)};
+}
+
+let actx,stream,timer;
+async function startListen(){
+ const msg=t=>{const m=$("#msg");if(m)m.textContent=t};
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  actx=new (window.AudioContext||window.webkitAudioContext)();
+  await actx.resume();
+  const src=actx.createMediaStreamSource(stream),an=actx.createAnalyser();
+  an.fftSize=2048;an.smoothingTimeConstant=0;src.connect(an);
+  const bins=new Float32Array(an.frequencyBinCount),hz=actx.sampleRate/an.fftSize;
+  const rng=[[60,250],[250,2000],[2000,8000]].map(([a,b])=>[Math.max(1,Math.round(a/hz)),Math.round(b/hz)]);
+  const L={lo:[],mid:[],hi:[]},keys=["lo","mid","hi"],t0=performance.now();
+  let nf=0,got=false;
+  st.listening=true;st.an=null;st.bpm=null;render();
+  timer=setInterval(()=>{
+   an.getFloatFrequencyData(bins);
+   rng.forEach(([a,b],j)=>{let s=0;for(let i=a;i<b;i++)s+=Math.pow(10,bins[i]/10);L[keys[j]].push(10*Math.log10(s/(b-a)+1e-12))});
+   nf++;
+   const el=(performance.now()-t0)/1000,fs=nf/el;
+   if(nf%25==0&&!(st.an))msg(L.mid[nf-1]<-85?"Je příliš ticho – přibližte telefon k reproduktoru":`Poslouchám… ${Math.max(0,12-Math.floor(el))} s`);
+   if(nf>=250&&nf%100==50){const r=analyze(L,fs);if(r&&r.bpm){got=true;setAn(r)}}
+   if(el>=12){
+    const r=analyze(L,fs);stopListen();
+    if(r&&r.bpm){setAn(r)}
+    else msg(r&&r.quiet?"Je příliš ticho – přibližte telefon k reproduktoru":"Tempo se nepodařilo určit – zkuste to znovu, nebo ťukejte do rytmu");
+   }
+  },20);
+ }catch(err){
+  stopListen();
+  msg(err&&err.name=="NotAllowedError"?"Mikrofon je zakázaný – povolte ho v nastavení prohlížeče":"Mikrofon se nepodařilo spustit – použijte ťukání do rytmu");
+ }
+}
+function stopListen(){
+ clearInterval(timer);timer=null;
+ if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;
+ if(actx){actx.close();actx=null}
+ if(st.listening){st.listening=false;const b=$("#listen");if(b)b.textContent="Poslouchat"}
+}
+let col=load("tn_color",null)||[180,83,9];
+const lum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const cr=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+function applyColor(){
+ const r=document.documentElement.style;
+ const bg=getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0,3).map(Number);
+ const lb=lum(bg);let a=col.slice(),i=0;
+ while(cr(lum(a),lb)<4.5&&i++<40)a=lb>.5?a.map(v=>Math.round(v*.9)):a.map(v=>Math.round(v+(255-v)*.12));
+ r.setProperty("--ac",`rgb(${col})`);r.setProperty("--act",`rgb(${a})`);
+ r.setProperty("--onac",lum(col)>.4?"#1a1405":"#fff");r.setProperty("--ac2",`rgba(${col},.16)`);
+}
+function colorCard(){
+ const sl=(i,n)=>`<label>${n} <span id="v${i}">${col[i]}</span></label><input type="range" min="0" max="255" value="${col[i]}" data-rgb="${i}" style="padding:6px 0;border:0;background:none;accent-color:var(--ac)">`;
+ return `<div class="card"><div class="name" style="font-size:19px">Barva aplikace</div>${sl(0,"Červená")}${sl(1,"Zelená")}${sl(2,"Modrá")}<div id="swatch" style="height:34px;border-radius:12px;margin-top:16px;background:rgb(${col})"></div><button class="sm" id="resetcol">Obnovit výchozí barvu</button></div>`;
+}
+document.addEventListener("input",e=>{
+ const i=e.target.dataset&&e.target.dataset.rgb;if(i===undefined)return;
+ col[+i]=+e.target.value;save("tn_color",col);applyColor();
+ $("#v"+i).textContent=col[i];$("#swatch").style.background=`rgb(${col})`;
+});
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(load("tn_color",null))applyColor()})}catch(e){}
+render();
+if(load("tn_color",null))applyColor();
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));</script>
+</body>
+</html>
